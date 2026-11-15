@@ -10,7 +10,7 @@ const COD_SITE = {
     atlas: {
       key: 'atlas',
       name: 'FAQ',
-      hero: '/assets/images/key-art/COD-Franchise.png',
+      hero: '/assets/images/key-art/COD-Franchise.webp',
       file: 'md/Atlas.md',
     },
     mw: {
@@ -18,7 +18,7 @@ const COD_SITE = {
       title: buildGameLogo('assets/images/logos/IW8-logo.svg', 'assets/images/logos/light/IW8-logo.svg', 'Modern Warfare'),
       name: 'Modern Warfare',
       kicker: 'Odin',
-      hero: '/assets/images/key-art/ModernWarfare.jpg',
+      hero: '/assets/images/key-art/ModernWarfare.avif',
       file: 'md/MW.md',
       quote: '“We get dirty and the world stays clean. That`s the mission.”',
       badge: 'IW8'
@@ -28,7 +28,7 @@ const COD_SITE = {
       title: buildGameLogo('assets/images/logos/Cortez-logo.svg', 'assets/images/logos/light/Cortez-logo.svg', 'Modern Warfare II'),
       name: 'Modern Warfare II',
       kicker: 'Cortez',
-      hero: '/assets/images/key-art/ModernWarfare-II.jpg',
+      hero: '/assets/images/key-art/ModernWarfare-II.avif',
       file: 'md/MWII.md',
       quote: '“Be careful who you trust, Sergeant. People you know can hurt you the most.”',
       badge: 'IW9'
@@ -38,7 +38,7 @@ const COD_SITE = {
       title: buildGameLogo('assets/images/logos/Jupiter-logo.svg', 'assets/images/logos/light/Jupiter-logo.svg', 'Modern Warfare III'),
       name: 'Modern Warfare III',
       kicker: 'Jupiter',
-      hero: '/assets/images/key-art/ModernWarfare-III.jpg',
+      hero: '/assets/images/key-art/ModernWarfare-III.avif',
       file: 'md/MWIII.md',
       quote: '“Take this to hell with you, Captain... Never bury your enemies alive.”',
       badge: 'IW9-Jup'
@@ -48,7 +48,7 @@ const COD_SITE = {
       title: buildGameLogo('assets/images/logos/T9-logo.svg', 'assets/images/logos/light/T9-logo.svg', 'Black Ops Cold War'),
       name: 'Black Ops: Cold War',
       kicker: 'Zeus',
-      hero: '/assets/images/key-art/ColdWar.jpg',
+      hero: '/assets/images/key-art/ColdWar.avif',
       file: 'md/CW.md',
       quote: '“And now the training is complete. We just need to give the subject a name.”',
       badge: 'T9'
@@ -58,7 +58,7 @@ const COD_SITE = {
       title: buildGameLogo('assets/images/logos/Cerberus-logo.svg', 'assets/images/logos/light/Cerberus-logo.svg', 'Black Ops 6'),
       name: 'Black Ops 6',
       kicker: 'Cerberus',
-      hero: '/assets/images/key-art/BlackOps-6.jpg',
+      hero: '/assets/images/key-art/BlackOps-6.avif',
       file: 'md/BO6.md',
       quote: '“I got a message for Woods, tell him: Bishop takes Rook”',
       badge: 'T10'
@@ -68,7 +68,7 @@ const COD_SITE = {
       title: buildGameLogo('assets/images/logos/Saturn-logo.svg', 'assets/images/logos/light/Saturn-logo.svg', 'Black Ops 7'),
       name: 'Black Ops 7',
       kicker: 'Saturn',
-      hero: '/assets/images/key-art/BlackOps-7.jpg',
+      hero: '/assets/images/key-art/BlackOps-7.avif',
       file: 'md/BO7.md',
       quote: '“Sorry, Mason. Playing the good guy only gets you so far.”',
       badge: 'IW9-Sat'
@@ -78,7 +78,7 @@ const COD_SITE = {
       title: buildGameLogo('assets/images/logos/S4-logo.svg', 'assets/images/logos/light/S4-logo.svg', 'Vanguard'),
       name: 'Vanguard',
       kicker: 'Fore',
-      hero: '/assets/images/key-art/Vanguard.jpg',
+      hero: '/assets/images/key-art/Vanguard.avif',
       file: 'md/VG.md',
       quote: '“Ever heard of Vanguard? I created Vanguard.”',
       badge: 'S4'
@@ -129,13 +129,13 @@ function renderNav(activeKey = 'atlas') {
     const atlasHtml = atlas
       ? `
         <a class="nav-link-item nav-link-${atlas.key}" href="${rootPrefix()}index.html">
-          <img class="nav-game-icon nav-game-icon--slightly-larger" src="${assetUrl('assets/images/icons/Atlas.svg')}" alt="Atlas">
+          <img class="nav-game-icon nav-game-icon--slightly-larger" src="${assetUrl('assets/images/icons/web/A.webp')}" alt="Atlas">
         </a>
       `
       : '';
     const homeHtml = `
       <a class="nav-link-item nav-link-home ${activeKey === 'atlas' ? 'active' : ''}" href="${pageUrl('atlas')}" aria-label="FAQ">
-        <img class="interface-icon" src="${assetUrl('assets/images/icons/help.svg')}" alt="">
+        <img class="interface-icon" src="${assetUrl('assets/images/icons/web/ui/help.svg')}" alt="">
       </a>
     `;
 
@@ -149,13 +149,13 @@ function renderNav(activeKey = 'atlas') {
       <div class="nav-links">${linksWithBrand}</div>
       <div class="nav-actions">
         <button class="theme-toggle-btn site-search-toggle" id="site-search-toggle" type="button" aria-label="Open site search" aria-controls="site-search-panel" aria-expanded="false">
-          <img class="interface-icon" src="${assetUrl('assets/images/icons/search.svg')}" alt="">
+          <img class="interface-icon" src="${assetUrl('assets/images/icons/web/ui/search.svg')}" alt="">
         </button>
         <button class="theme-toggle-btn theme-toggle" id="theme-toggle" type="button" aria-label="Color theme"></button>
         <button class="theme-toggle-btn nav-visibility-btn" id="nav-toggle" type="button" aria-label="Collapse navigation bar" aria-controls="site-nav" aria-expanded="true"></button>
       </div>
       <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
-        <img class="interface-icon" src="${assetUrl('assets/images/icons/menu_open.svg')}" alt="">
+        <img class="interface-icon" src="${assetUrl('assets/images/icons/web/ui/menu_open.svg')}" alt="">
       </button>
     </div>
 
@@ -340,7 +340,7 @@ function setupNavVisibilityButtons(nav) {
       nav.classList.remove('is-collapsed');
       toggleButtons.forEach((button) => {
         if (!button) return;
-        button.innerHTML = `<img class="interface-icon nav-expand-icon" src="${assetUrl('assets/images/icons/menu_open.svg')}" alt="">`;
+        button.innerHTML = `<img class="interface-icon nav-expand-icon" src="${assetUrl('assets/images/icons/web/ui/menu_open.svg')}" alt="">`;
         button.setAttribute('aria-label', 'Collapse navigation bar');
         button.setAttribute('aria-expanded', 'true');
       });
@@ -354,7 +354,7 @@ function setupNavVisibilityButtons(nav) {
     nav.classList.add('is-collapsed');
     toggleButtons.forEach((button) => {
       if (!button) return;
-      button.innerHTML = `<img class="interface-icon nav-expand-icon" src="${assetUrl('assets/images/icons/menu_open.svg')}" alt="">`;
+      button.innerHTML = `<img class="interface-icon nav-expand-icon" src="${assetUrl('assets/images/icons/web/ui/menu_open.svg')}" alt="">`;
       button.setAttribute('aria-label', 'Expand navigation bar');
       button.setAttribute('aria-expanded', 'false');
     });
@@ -388,7 +388,7 @@ function setupNavVisibilityButtons(nav) {
 
   toggleButtons.forEach((button) => {
     if (button) {
-      button.innerHTML = `<img class="interface-icon nav-expand-icon" src="${assetUrl('assets/images/icons/menu_open.svg')}" alt="">`;
+      button.innerHTML = `<img class="interface-icon nav-expand-icon" src="${assetUrl('assets/images/icons/web/ui/menu_open.svg')}" alt="">`;
       button.setAttribute('aria-label', 'Expand navigation bar');
       button.setAttribute('aria-expanded', 'false');
     }
@@ -424,7 +424,7 @@ function applyTheme(theme) {
     const darkSource = icon.dataset.iconDark || icon.getAttribute('src');
     const darkPath = darkSource.split(/[?#]/, 1)[0];
     const iconMatch = darkPath.match(/(?:^|\/)assets\/images\/icons\/([^/]+\.svg)$/i);
-    if (!iconMatch || ['atlas.svg', 's4-icon.svg'].includes(iconMatch[1].toLowerCase())) return;
+    if (!iconMatch || ['atlas.webp', 's4-icon.svg'].includes(iconMatch[1].toLowerCase())) return;
 
     const lightSource = icon.dataset.iconLight
       || darkSource.replace(/(^|\/)assets\/images\/icons\//i, '$1assets/images/icons/light/');
@@ -455,7 +455,7 @@ function updateThemeToggleButtons(preference) {
 
   buttons.forEach((button) => {
     if (!button) return;
-    button.innerHTML = `<img class="interface-icon theme-icon" src="${assetUrl(`assets/images/icons/${option.icon}.svg`)}" alt="">`;
+    button.innerHTML = `<img class="interface-icon theme-icon" src="${assetUrl(`assets/images/icons/web/ui/${option.icon}.svg`)}" alt="">`;
     button.setAttribute('aria-label', `${option.label} theme. Click to change theme.`);
   });
 }
@@ -899,10 +899,10 @@ function setupQuoteAudio(container, quoteText, audioFile) {
 }
 
 
-function buildTOC(container, tocId = 'toc', topLevelOnly = false) {
+function buildTOC(container, tocId = 'toc') {
   const toc = document.getElementById(tocId);
   if (!toc) return;
-  const headings = [...container.querySelectorAll(topLevelOnly ? 'h2' : 'h2, h3, details.faq-item[id]')]
+  const headings = [...container.querySelectorAll('h2, h3, details.faq-item[id]')]
     .filter(h => h.id);
   const sections = [];
   headings.forEach(heading => {
@@ -919,7 +919,7 @@ function buildTOC(container, tocId = 'toc', topLevelOnly = false) {
   }
 
   const list = document.createElement('div');
-  list.className = topLevelOnly ? 'faq-quick-links-list' : 'toc-list';
+  list.className = 'toc-list';
   sections.forEach(({ heading, children }) => {
     const section = document.createElement('section');
     section.className = 'toc-section';
@@ -941,7 +941,7 @@ function buildTOC(container, tocId = 'toc', topLevelOnly = false) {
       const toggle = document.createElement('button');
       toggle.className = 'toc-toggle';
       toggle.type = 'button';
-      toggle.innerHTML = `<img class="interface-icon toc-expand-icon" src="${assetUrl('assets/images/icons/double_arrow_down.svg')}" alt="">`;
+      toggle.innerHTML = `<img class="interface-icon toc-expand-icon" src="${assetUrl('assets/images/icons/web/ui/double_arrow_down.svg')}" alt="">`;
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', `Expand ${link.textContent} subcategories`);
       const childListId = `toc-children-${heading.id}`;
@@ -1009,9 +1009,6 @@ async function renderPage(pageKey) {
       <header class="faq-header">
         <h1>FAQ</h1>
       </header>
-      <nav class="faq-quick-links" id="faq-toc" aria-label="FAQ sections">
-        <span>Loading sections…</span>
-      </nav>
       <div id="content" class="article-content faq-content">
         <div class="loading-state"><div class="spinner"></div><div>Loading...</div></div>
       </div>
@@ -1038,11 +1035,11 @@ async function renderPage(pageKey) {
           <nav id="toc" aria-label="On this page"><span>Loading…</span></nav>
         </aside>
 
-        <main class="content-panel" id="main-content">
+        <div class="content-panel" id="main-content">
           <div id="content" class="article-content">
             <div class="loading-state"><div class="spinner"></div><div>Loading...</div></div>
           </div>
-        </main>
+        </div>
       </div>
     </div>
   `;
@@ -1071,32 +1068,21 @@ async function renderPage(pageKey) {
   try {
     let raw = '';
     const inline = document.getElementById(`md-inline-${page.key}`);
-    if (pageKey === 'atlas' && inline) {
+    if (inline) {
       raw = inline.textContent || inline.innerText || '';
     } else {
-      try {
-        const candidates = [page.file, `./${page.file}`, `${window.location.pathname.replace(/[^/]*$/, '')}${page.file}`];
-        let loaded = false;
-        for (const candidate of candidates) {
-          try {
-            const res = await fetch(candidate);
-            if (res.ok) {
-              raw = await res.text();
-              loaded = true;
-              break;
-            }
-          } catch (_) { }
-        }
-        if (!loaded) throw new Error('Fetch failed');
-      } catch (_) {
-        if (!inline) throw _;
-        raw = inline.textContent || inline.innerText || '';
-      }
+      const response = await fetch(page.file);
+      if (!response.ok) throw new Error(`Unable to load page content (${response.status}).`);
+      raw = await response.text();
     }
     const processed = preprocessMarkdown(raw);
     const html = marked.parse(processed, { breaks: true, gfm: true });
     const content = document.getElementById('content');
     content.innerHTML = html;
+    content.querySelectorAll('img').forEach((image) => {
+      image.loading = 'lazy';
+      image.decoding = 'async';
+    });
 
     transformRenderedContent(content);
     if (pageKey === 'mw') {
@@ -1111,11 +1097,15 @@ async function renderPage(pageKey) {
     }
     if (pageKey === 'bo6') {
       setupQuoteAudio(content, 'Welcome to Liberty Falls, population... well... less than yesterday.', 'assets/audio/quotes/Blanchard.ogg');
+      setupQuoteAudio(content, 'All stations, welcome to the Warzone.', 'assets/audio/quotes/WZ24.wav');
+    }
+    if (pageKey === 'bo7') {
+    setupQuoteAudio(content, 'All stations, welcome to the Warzone.', 'assets/audio/quotes/WZ24.wav');
     }
     if (pageKey === 'atlas') createFAQItems(content);
     convertEventTables(content);
     setupExpandableCommands(content);
-    buildTOC(content, pageKey === 'atlas' ? 'faq-toc' : 'toc', pageKey === 'atlas');
+    if (pageKey !== 'atlas') buildTOC(content);
     setupCopyButtons(content);
     applyTheme(getCurrentTheme());
     hideLoader();
@@ -1129,7 +1119,8 @@ async function renderPage(pageKey) {
       }
     }
   } catch (err) {
-    document.getElementById('content').innerHTML = `<div class="error-state">Failed to load page content.</div>`;
+    document.getElementById('content').innerHTML = `<div class="error-state" role="alert">Failed to load page content.</div>`;
+    hideLoader();
     console.error(err);
   }
 }
@@ -1225,14 +1216,13 @@ function renderHome() {
   const root = document.getElementById('home-root');
   if (!root) return;
 
-  const heroImage = new URL(assetUrl('assets/images/key-art/COD-Franchise.png'), document.baseURI).href;
+  const heroImage = new URL(assetUrl('assets/images/key-art/COD-Franchise.webp'), document.baseURI).href;
   const collections = Object.values(COD_SITE.pages).filter(page => page.key !== 'atlas');
   root.innerHTML = `
       <section class="hero home-hero" style="--hero-image:url('${heroImage}')">
         <div class="hero-grid home-hero-grid">
           <div class="hero-copy">
-            <div class="hero-kicker">Community-driven</div>
-            <h1 class="hero-title">Atlas</h1>
+            <h1 class="hero-title"><span class="atlas-logo-lightleak"><img class="page-logo" src="${assetUrl('assets/images/logos/Atlas.webp')}" alt="Atlas"></span></h1>
             <div class="home-actions">
               <a class="home-action" href="#collections">Browse collections</a>
               <a class="home-action" href="${pageUrl('atlas')}">Read FAQ</a>

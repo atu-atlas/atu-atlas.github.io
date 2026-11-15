@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08090a">
   <meta name="description" content="This page is off the grid. Return to Atlas or visit the FAQ.">
+  <meta property="og:title" content="Error 404 | Atlas">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://atu-atlas.github.io/404.html">
+  <meta property="og:image" content="https://atu-atlas.github.io/assets/images/splashes/web/webpreview.webp">
+  <meta property="og:image:width" content="768">
+  <meta property="og:image:height" content="220">
+  <meta property="og:image:alt" content="Atlas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Error 404 | Atlas">
+  <meta name="twitter:image" content="https://atu-atlas.github.io/assets/images/splashes/web/webpreview.webp">
+  <meta name="twitter:image:alt" content="Atlas">
+  <link rel="icon" type="image/webp" sizes="256x256" href="./assets/images/icons/web/favicon.webp">
   <title>Error 404 | Atlas</title>
   <base href="/">
   <script>
@@ -14,20 +26,19 @@
   </script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <style>
-    :root {
-      --error-accent: #d7e46a;
-    }
-
     body.error-body {
       min-height: 100vh;
       background: var(--bg);
       color: var(--text);
     }
 
+    body.error-body .footer {
+      margin-top: 0;
+    }
+
     body.error-body.theme-light {
       color-scheme: light;
-      --error-accent: #566620;
-      --color-accent: var(--error-accent);
+      color: #12131a;
     }
 
     .error-hero {
@@ -37,7 +48,6 @@
       align-items: center;
       overflow: hidden;
       isolation: isolate;
-      border-bottom: 1px solid var(--line);
       background: var(--hero-bg);
     }
 
@@ -51,7 +61,7 @@
 
     .error-hero::before {
       z-index: -2;
-      background: url("./assets/images/key-art/numbers.jpg") center 43% / cover no-repeat;
+      background: url("./assets/images/key-art/numbers.avif") center 43% / cover no-repeat;
       opacity: 0.55;
       transform: scale(1.02);
     }
@@ -64,14 +74,14 @@
     .error-hero::after {
       z-index: -1;
       background:
-        linear-gradient(90deg, #08090a 0%, rgba(8, 9, 10, 0.92) 34%, rgba(8, 9, 10, 0.38) 76%, rgba(8, 9, 10, 0.72) 100%),
-        linear-gradient(0deg, #08090a 0%, transparent 42%, rgba(8, 9, 10, 0.38) 100%);
+        linear-gradient(90deg, rgba(7, 7, 8, 0.88) 0%, rgba(10, 10, 12, 0.72) 30%, rgba(10, 10, 12, 0.36) 58%, rgba(10, 10, 12, 0.78) 100%),
+        linear-gradient(180deg, rgba(10, 10, 10, 0.03) 0%, rgba(10, 10, 10, 0.14) 35%, rgba(10, 10, 12, 0.84) 100%);
     }
 
     body.error-body.theme-light .error-hero::after {
       background:
-        linear-gradient(90deg, rgba(239, 243, 249, 0.5) 0%, rgba(239, 243, 249, 0.38) 30%, rgba(239, 243, 249, 0.17) 62%, rgba(239, 243, 249, 0.1) 100%),
-        linear-gradient(180deg, rgba(239, 243, 249, 0.02) 0%, rgba(239, 243, 249, 0.08) 35%, rgba(239, 243, 249, 0.5) 100%);
+        linear-gradient(90deg, rgba(239, 243, 249, 0.45) 0%, rgba(239, 243, 249, 0.34) 30%, rgba(239, 243, 249, 0.14) 62%, rgba(239, 243, 249, 0.08) 100%),
+        linear-gradient(180deg, rgba(239, 243, 249, 0.02) 0%, rgba(239, 243, 249, 0.08) 35%, rgba(239, 243, 249, 0.46) 100%);
     }
 
     .error-hero-inner {
@@ -84,17 +94,28 @@
       max-width: 720px;
     }
 
+    .error-copy .hero-kicker {
+      color: #f5f7fa;
+      margin-bottom: 0;
+    }
+
+    body.error-body.theme-light .error-copy .hero-kicker {
+      color: #12131a;
+    }
+
     .error-code {
-      margin: 0 0 12px -0.06em;
-      color: transparent;
-      font: 900 clamp(8rem, 24vw, 17rem)/0.76 "Kairo Sans Condensed", sans-serif;
-      letter-spacing: -0.065em;
-      -webkit-text-stroke: 1px rgba(245, 247, 250, 0.48);
+      margin: -0.08em 0 12px -0.06em;
+      color: #f5f7fa;
+      font: 900 clamp(6.5rem, 19vw, 13rem)/0.84 "Kairo Sans Condensed", sans-serif;
+      letter-spacing: -0.025em;
+      -webkit-text-stroke: 1px rgba(245, 247, 250, 0.55);
+      text-shadow: 0 10px 38px rgba(0, 0, 0, 0.35);
     }
 
     body.error-body.theme-light .error-code {
-      color: var(--text);
+      color: #12131a;
       -webkit-text-stroke: 0;
+      text-shadow: none;
     }
 
     .error-title {
@@ -117,15 +138,6 @@
       color: #34445a;
     }
 
-    .error-footer {
-      margin: 0;
-      padding: 18px 24px 24px;
-      border-top: 1px solid var(--line);
-      color: var(--soft);
-      font-size: 0.78rem;
-      text-align: center;
-    }
-
     @media (max-width: 680px) {
       .error-hero {
         min-height: 590px;
@@ -134,12 +146,6 @@
 
       .error-hero::before {
         background-position: 58% center;
-      }
-
-      .error-hero::after {
-        background:
-          linear-gradient(90deg, rgba(8, 9, 10, 0.9), rgba(8, 9, 10, 0.42)),
-          linear-gradient(0deg, #08090a 0%, transparent 62%, rgba(8, 9, 10, 0.3) 100%);
       }
 
       .error-hero-inner {
@@ -172,7 +178,7 @@
         <div class="error-copy">
           <div class="hero-kicker">Error</div>
           <p class="error-code" aria-hidden="true">404</p>
-          <h1 class="error-title" id="error-title">The numbers, what do they mean?</h1>
+          <h1 class="error-title" id="error-title">The numbers, Mason What do they mean?</h1>
           <p class="error-message">We're sorry, the information you request isn't avaliable right now.</p>
           <div class="home-actions">
             <a class="home-action" href="/#collections">Browse collections</a>
@@ -184,7 +190,7 @@
 
   </main>
 
-  <footer class="error-footer">Atlas | by atu</footer>
+  <footer class="footer">Atlas | by atu</footer>
 
   <script src="./assets/js/site.js"></script>
   <script>

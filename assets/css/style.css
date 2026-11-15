@@ -79,6 +79,11 @@
 }
 
 :root {
+  --atlas-lightleak-alpha: #ff1f1f;
+  --atlas-lightleak-bravo: #ffbd39;
+  --atlas-lightleak-charlie: #fff;
+  --atlas-lightleak-delta: #4ff8ff;
+  --atlas-lightleak-echo: #4fff72;
   --bg: #000000;
   --bg-gradient-start: #0a0a0b;
   --bg-gradient-mid: #0c0d10;
@@ -376,6 +381,55 @@ body.theme-light .cod-nav-inner {
   transition: transform 0.16s ease, opacity 0.16s ease, filter 0.16s ease;
 }
 
+.nav-links .nav-link-atlas::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: 2;
+  background: conic-gradient(
+    from var(--atlas-nav-icon-border-angle, 0deg),
+    var(--atlas-lightleak-alpha),
+    var(--atlas-lightleak-bravo),
+    var(--atlas-lightleak-charlie),
+    var(--atlas-lightleak-delta),
+    var(--atlas-lightleak-echo),
+    var(--atlas-lightleak-alpha)
+  );
+  -webkit-mask-image: url("../images/icons/web/A.webp");
+  mask-image: url("../images/icons/web/A.webp");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  animation: atlas-nav-icon-border-spin 5.5s linear infinite;
+  pointer-events: none;
+}
+
+body.theme-mw .nav-links .nav-link-atlas::after,
+body.theme-mwii .nav-links .nav-link-atlas::after,
+body.theme-mwiii .nav-links .nav-link-atlas::after,
+body.theme-cw .nav-links .nav-link-atlas::after,
+body.theme-vg .nav-links .nav-link-atlas::after,
+body.theme-bo6 .nav-links .nav-link-atlas::after,
+body.theme-bo7 .nav-links .nav-link-atlas::after {
+  background: conic-gradient(
+    from var(--atlas-nav-icon-border-angle, 0deg),
+    var(--color-accent),
+    var(--color-accent-soft),
+    var(--color-accent),
+    var(--color-accent-soft),
+    var(--color-accent)
+  );
+}
+
+.nav-links .nav-link-atlas > .nav-game-icon {
+  z-index: 3;
+  opacity: 1;
+  transform: scale(0.9);
+}
+
 .nav-link-home .interface-icon {
   width: 26px;
   height: 26px;
@@ -643,8 +697,8 @@ body.theme-light .site-search-input {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(7, 7, 8, 0.95) 0%, rgba(10, 10, 12, 0.82) 30%, rgba(10, 10, 12, 0.44) 58%, rgba(10, 10, 12, 0.86) 100%),
-    linear-gradient(180deg, rgba(10, 10, 10, 0.05) 0%, rgba(10, 10, 10, 0.2) 35%, rgba(10, 10, 12, 0.92) 100%);
+    linear-gradient(90deg, rgba(7, 7, 8, 0.88) 0%, rgba(10, 10, 12, 0.72) 30%, rgba(10, 10, 12, 0.36) 58%, rgba(10, 10, 12, 0.78) 100%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.03) 0%, rgba(10, 10, 10, 0.14) 35%, rgba(10, 10, 12, 0.84) 100%);
 }
 
 .hero-grid {
@@ -1060,36 +1114,6 @@ body.theme-light .site-search-input {
   margin-bottom: 32px;
 }
 
-.faq-quick-links {
-  display: block;
-  margin-bottom: 32px;
-}
-
-.faq-quick-links-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.faq-quick-links-list a {
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-  background: var(--surface-soft);
-  font-size: 0.9rem;
-  font-weight: 650;
-  text-decoration: none;
-  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-
-.faq-quick-links-list a:hover,
-.faq-quick-links-list a:focus-visible {
-  border-color: var(--color-accent);
-  background: var(--color-accent-soft);
-  color: var(--text);
-}
-
 .faq-header h1 {
   margin: 0;
   color: var(--text);
@@ -1213,8 +1237,8 @@ body.theme-light .hero::before {
 
 body.theme-light .hero::after {
   background:
-    linear-gradient(90deg, rgba(239, 243, 249, 0.5) 0%, rgba(239, 243, 249, 0.38) 30%, rgba(239, 243, 249, 0.17) 62%, rgba(239, 243, 249, 0.1) 100%),
-    linear-gradient(180deg, rgba(239, 243, 249, 0.02) 0%, rgba(239, 243, 249, 0.08) 35%, rgba(239, 243, 249, 0.5) 100%);
+    linear-gradient(90deg, rgba(239, 243, 249, 0.45) 0%, rgba(239, 243, 249, 0.34) 30%, rgba(239, 243, 249, 0.14) 62%, rgba(239, 243, 249, 0.08) 100%),
+    linear-gradient(180deg, rgba(239, 243, 249, 0.02) 0%, rgba(239, 243, 249, 0.08) 35%, rgba(239, 243, 249, 0.46) 100%);
 }
 
 body.theme-light .hero-title,
@@ -1543,8 +1567,87 @@ table img {
   }
 }
 
+@property --atlas-nav-icon-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes atlas-nav-icon-border-spin {
+  to {
+    --atlas-nav-icon-border-angle: 360deg;
+  }
+}
+
 .home-hero {
   min-height: 72vh;
+}
+
+.home-hero .hero-title {
+  max-width: 100%;
+}
+
+.home-hero .hero-title .page-logo {
+  max-height: 139px;
+}
+
+.atlas-logo-lightleak {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  isolation: isolate;
+}
+
+.atlas-logo-lightleak::before,
+.atlas-logo-lightleak::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-image: url("../images/logos/Atlas.webp");
+  mask-image: url("../images/logos/Atlas.webp");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.atlas-logo-lightleak::before {
+  background: linear-gradient(
+    118deg,
+    transparent 12%,
+    var(--atlas-lightleak-alpha) 34%,
+    var(--atlas-lightleak-bravo) 44%,
+    var(--atlas-lightleak-charlie) 48%,
+    transparent 62%
+  ) 120% 0 / 240% 100%;
+  filter: blur(0.35px);
+  animation: atlas-lightleak-a 4.4s ease-in-out infinite;
+}
+
+.atlas-logo-lightleak::after {
+  background: linear-gradient(
+    248deg,
+    transparent 18%,
+    var(--atlas-lightleak-delta) 38%,
+    var(--atlas-lightleak-echo) 48%,
+    transparent 68%
+  ) -20% 0 / 240% 100%;
+  opacity: 0.9;
+  animation: atlas-lightleak-b 5.6s ease-in-out infinite;
+}
+
+@keyframes atlas-lightleak-a {
+  0%, 100% { background-position: 130% 0; opacity: 0.12; }
+  42% { background-position: -30% 0; opacity: 1; }
+}
+
+@keyframes atlas-lightleak-b {
+  0%, 100% { background-position: -30% 0; opacity: 0.1; }
+  55% { background-position: 130% 0; opacity: 0.95; }
 }
 
 .home-hero-grid {
@@ -1555,7 +1658,7 @@ table img {
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
-  margin-top: 24px;
+  margin-top: 12px;
 }
 
 .home-action {
@@ -2088,7 +2191,7 @@ img[src*="/assets/images/key-art/"] {
   }
 }
 
-img[src*="/assets/images/icons/seasons/"],
+img[src*="/assets/images/icons/seasons/"] {
   border-radius: 0 !important;
 }
 
@@ -2106,7 +2209,7 @@ img[src*="/assets/images/icons/seasons/"],
   border-radius: 10px !important;
 }
 
-.theme-light img[src*="assets/images/icons/"]:not(.interface-icon):not([src*="assets/images/icons/seasons/"]):not([src*="assets/images/icons/light/"]):not([src*="Atlas.svg"]):not([src*="S4-icon.svg"])[src$=".svg"],
+.theme-light img[src*="assets/images/icons/"]:not(.interface-icon):not([src*="assets/images/icons/seasons/"]):not([src*="assets/images/icons/light/"]):not([src*="Atlas.webp"]):not([src*="S4-icon.svg"])[src$=".svg"],
 .theme-light svg.icon,
 .theme-light svg[class*="icon-"],
 .theme-light .icon-svg {
@@ -2126,12 +2229,13 @@ img[src*="/assets/images/icons/seasons/"],
   border-radius: 0 !important;
 }
 
-.theme-light img[src$="/assets/images/icons/que.png"],
-.theme-light img[src$="/assets/images/icons/x.png"] {
+.theme-light img[src$="/assets/images/icons/que.webp"],
+.theme-light img[src$="/assets/images/icons/web/ui/x.webp"] {
   filter: invert(1) !important;
 }
 
-.theme-light .nav-link-atlas img.nav-game-icon[src*="/assets/images/icons/Atlas.svg"] {
+.theme-light img[src*="assets/images/icons/web/A.webp"]:not(.interface-icon),
+.theme-light img[src*="assets/images/logos/Atlas.webp"] {
   filter: brightness(0) !important;
 }
 
@@ -2148,6 +2252,16 @@ body.theme-light img.interface-icon {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .atlas-logo-lightleak::before,
+  .atlas-logo-lightleak::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .nav-links .nav-link-atlas::after {
+    animation: none;
+  }
+
   .copy-btn {
     transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
   }
