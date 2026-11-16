@@ -1281,6 +1281,20 @@ body.theme-light .article-content blockquote {
   font-family: "Monospace 821", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+.table-toggle {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
+  padding: 4px;
+  vertical-align: middle;
+}
+
+.table-toggle .toc-expand-icon {
+  width: 20px;
+  height: 20px;
+}
+
 .article-content table {
   width: 100%;
   border-collapse: separate;

@@ -747,6 +747,64 @@ function convertEventTables(container) {
   });
 }
 
+function setupExpandableTables(container) {
+  let tableIndex = 0;
+
+  [...container.querySelectorAll('table')].forEach(table => {
+    const previous = table.previousElementSibling;
+    const labelElement = previous?.tagName === 'P' &&
+      previous.children.length === 1 &&
+      previous.firstElementChild.tagName === 'STRONG'
+      ? previous.firstElementChild
+      : ['H2', 'H3'].includes(previous?.tagName) ? previous : null;
+
+    if (!labelElement) return;
+
+    const labelContainer = previous.tagName === 'P' ? previous : labelElement;
+    const rawLabel = labelContainer.textContent.trim();
+    const collapsedByDefault = /\s*\{collapsed\}$/i.test(rawLabel);
+    const label = rawLabel.replace(/\s*\{collapsed\}$/i, '').trim();
+    if (!label) return;
+
+    if (collapsedByDefault) {
+      const textWalker = document.createTreeWalker(labelContainer, NodeFilter.SHOW_TEXT);
+      let markerNode;
+      while (textWalker.nextNode()) {
+        const textNode = textWalker.currentNode;
+        if (/\s*\{collapsed\}$/i.test(textNode.textContent)) markerNode = textNode;
+      }
+      if (markerNode) {
+        markerNode.textContent = markerNode.textContent.replace(/\s*\{collapsed\}$/i, '');
+      }
+    }
+
+    let tableId;
+    do {
+      tableId = `collapsible-table-${++tableIndex}`;
+    } while (document.getElementById(tableId));
+    table.id = table.id || tableId;
+
+    const button = document.createElement('button');
+    button.className = 'toc-toggle table-toggle';
+    button.type = 'button';
+    button.setAttribute('aria-expanded', String(!collapsedByDefault));
+    button.setAttribute('aria-controls', table.id);
+    button.setAttribute('aria-label', `${collapsedByDefault ? 'Show' : 'Hide'} ${label} table`);
+    button.title = `${collapsedByDefault ? 'Show' : 'Hide'} ${label} table`;
+    button.innerHTML = `<img class="interface-icon toc-expand-icon" src="${assetUrl('assets/images/icons/web/ui/double_arrow_down.svg')}" alt="">`;
+    labelElement.appendChild(button);
+    table.hidden = collapsedByDefault;
+
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') !== 'true';
+      table.hidden = !expanded;
+      button.setAttribute('aria-expanded', String(expanded));
+      button.setAttribute('aria-label', `${expanded ? 'Hide' : 'Show'} ${label} table`);
+      button.title = `${expanded ? 'Hide' : 'Show'} ${label} table`;
+    });
+  });
+}
+
 function setupExpandableCommands(container) {
   const blocks = [
     ...container.querySelectorAll('.command-text'),
@@ -1104,6 +1162,7 @@ async function renderPage(pageKey) {
     }
     if (pageKey === 'atlas') createFAQItems(content);
     convertEventTables(content);
+    setupExpandableTables(content);
     setupExpandableCommands(content);
     if (pageKey !== 'atlas') buildTOC(content);
     setupCopyButtons(content);
